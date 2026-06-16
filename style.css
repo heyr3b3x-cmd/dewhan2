@@ -1,0 +1,356 @@
+/* Reset dasar agar pas di tengah layar */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle, #2c3e50 0%, #0f172a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   DESAIN ELEMEN LAYAR KUNCI (LOCK SCREEN)
+   ========================================================================== */
+#lockScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f4f7f6; /* Latar belakang cerah estetik sesuai referensi gambar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Berada paling depan menutupi game sebelum PIN benar */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.lock-card {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    width: 360px;
+    text-align: center;
+}
+
+.mascot {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: floatMascot 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatMascot {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+.lock-card h3 {
+    color: #1a365d;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0 0 25px 0;
+    font-weight: 700;
+}
+
+/* Indikator Titik-Titik Bulat PIN */
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #1a365d;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.dot.active {
+    background-color: #1a365d; /* Mengisi warna saat angka ditekan */
+}
+
+/* Tata Letak Tombol Angka (Grid 3 Kolom) */
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.numpad button {
+    background: #f8fafc;
+    border: none;
+    color: #1a365d;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 15px 0;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    transition: background 0.1s, transform 0.1s;
+}
+
+.numpad button:active {
+    background: #e2e8f0;
+    transform: scale(0.95);
+}
+
+.numpad .delete-btn {
+    background: transparent;
+    box-shadow: none;
+    font-size: 20px;
+}
+
+.numpad .empty-space {
+    pointer-events: none;
+}
+
+.clue {
+    color: #718096;
+    font-size: 13px;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* Animasi Getar Jika Password Salah */
+.shake {
+    animation: shakeEffect 0.4s ease-in-out;
+}
+
+@keyframes shakeEffect {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* ==========================================================================
+   BINGKAI UTAMA GAME
+   ========================================================================== */
+.game-container {
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    border-radius: 16px;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    width: 1050px;
+    height: 583px;
+}
+
+/* Panel Informasi Teks di Atas Game */
+#info {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+    z-index: 10;
+    width: 80%;
+}
+
+#info h2 {
+    margin: 0 0 5px 0;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #FFCA28;
+    text-transform: uppercase;
+    -webkit-text-stroke: 1px #000;
+}
+
+#info p {
+    margin: 3px 0;
+    font-size: 15px;
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+#score, #birds {
+    font-weight: 800;
+    font-size: 18px;
+    color: #4ade80;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#birds {
+    color: #fca5a5;
+}
+
+canvas {
+    display: block;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   ANIMASI RUMPUT BERGOYANG
+   ========================================================================== */
+.grass-overlay {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+    overflow: hidden;
+    padding: 0 10px;
+}
+
+.blade {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 28px solid #2ecc71;
+    transform-origin: bottom center;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+.blade:nth-child(2n) {
+    border-bottom-height: 35px;
+    border-bottom-color: #27ae60;
+    animation-duration: 2.4s;
+    animation-delay: -0.5s;
+}
+
+.blade:nth-child(3n) {
+    border-bottom-height: 22px;
+    border-bottom-color: #58d68d;
+    animation-duration: 3.5s;
+    animation-delay: -1.2s;
+}
+
+@keyframes sway {
+    0% { transform: rotate(-5deg) skewX(-3deg); }
+    100% { transform: rotate(8deg) skewX(5deg); }
+}
+
+/* ==========================================================================
+   EFEK FOTO KEJUTAN (SUDDEN POP-UP)
+   ========================================================================== */
+#surprisePhoto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 100;
+    display: none;
+}
+
+#surprisePhoto.show {
+    display: block;
+    animation: JumpscareEffect 0.2s ease-in-out;
+}
+
+@keyframes JumpscareEffect {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   WIN SCREEN OVERLAY (HTML Full-Screen)
+   ========================================================================== */
+.win-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(5, 18, 12, 0.96);
+    backdrop-filter: blur(6px);
+    z-index: 150;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+}
+
+.win-overlay.show {
+    display: flex;
+    animation: winReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes winReveal {
+    0%   { opacity: 0; transform: translateY(-30px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.win-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    animation: winContentPop 0.8s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes winContentPop {
+    0%   { opacity: 0; transform: scale(0.85) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Foto final.jpeg - dirotasi ke KIRI (-90 derajat) dengan CSS mask fade tepi transparan */
+.final-photo {
+    width: 190px;
+    height: 255px;
+    object-fit: cover;
+    border-radius: 14px;
+    transform: rotate(-90deg);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(255,255,255,0.12);
+    /* Fade tepi transparan pakai CSS mask */
+    -webkit-mask-image: radial-gradient(ellipse 88% 88% at center, black 50%, transparent 100%);
+    mask-image: radial-gradient(ellipse 88% 88% at center, black 50%, transparent 100%);
+}
+
+.win-text-main {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    max-width: 480px;
+    line-height: 1.4;
+}
+
+.win-text-sub {
+    margin: 0;
+    font-size: 14.5px;
+    color: #a3e635;
+    text-align: center;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+    max-width: 480px;
+    line-height: 1.4;
+}
+
+.win-text-restart {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    letter-spacing: 0.5px;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angry Blocks - Tiruan Angry Birds</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="lockScreen">
+        <div class="lock-card">
+            <div class="mascot">🐱💨</div>
+            
+            <h3>Hi Love, ayo tebak passwordnya,<br>I bet u knoww!!</h3>
+            
+            <div class="pin-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <div class="numpad">
+                <button onclick="pressKey(1)">1</button>
+                <button onclick="pressKey(2)">2</button>
+                <button onclick="pressKey(3)">3</button>
+                <button onclick="pressKey(4)">4</button>
+                <button onclick="pressKey(5)">5</button>
+                <button onclick="pressKey(6)">6</button>
+                <button onclick="pressKey(7)">7</button>
+                <button onclick="pressKey(8)">8</button>
+                <button onclick="pressKey(9)">9</button>
+                <div class="empty-space"></div>
+                <button onclick="pressKey(0)">0</button>
+                <button onclick="pressDelete()" class="delete-btn">⌫</button>
+            </div>
+
+            <p class="clue">clue : my birthday (DDMMYY)</p>
+        </div>
+    </div>
+
+    <div class="game-container">
+        
+        <div id="info">
+            <h2>Angry Blocks</h2>
+            <p>Tarik burung pada ketapel merah, lalu lepaskan untuk menghancurkan babi!</p>
+            <p>Skor: <span id="score">0</span> | Sisa Burung: <span id="birds">3</span></p>
+        </div>
+
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+        <div class="grass-overlay">
+            <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+            <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+            <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+            <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+            <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+            <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+            <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
+        </div>
+
+        <!-- Win Screen Overlay - Full Screen dengan animasi transisi -->
+        <div id="winOverlay" class="win-overlay">
+            <div class="win-content">
+                <img src="final.jpeg" alt="Final" class="final-photo">
+                <p class="win-text-main">wkwkwkwk bisa juga kamu main game beginian deww</p>
+                <p class="win-text-sub">btw seru ngga game nya (walaupun sederhana sih) 😁😁😁</p>
+                <p class="win-text-restart">Tekan SPASI untuk Ulang</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
