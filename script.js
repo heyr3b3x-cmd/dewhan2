@@ -58,13 +58,13 @@ function drawCircularImage(img, cx, cy, radius) {
 
     // Hapus area di luar lingkaran + fade tepi
     tctx.globalCompositeOperation = 'destination-out';
-    let grad = tctx.createRadialGradient(size/2, size/2, radius - 3, size/2, size/2, size/2 + 2);
+    let grad = tctx.createRadialGradient(size / 2, size / 2, radius - 3, size / 2, size / 2, size / 2 + 2);
     grad.addColorStop(0, 'rgba(0,0,0,0)');
     grad.addColorStop(1, 'rgba(0,0,0,1)');
     tctx.fillStyle = grad;
     tctx.fillRect(0, 0, size, size);
 
-    ctx.drawImage(tmp, cx - size/2, cy - size/2);
+    ctx.drawImage(tmp, cx - size / 2, cy - size / 2);
 }
 
 // Pengaturan Fitur Layar Kunci (PIN Lock Screen)
@@ -73,14 +73,14 @@ const lockCard = document.querySelector(".lock-card");
 const dots = document.querySelectorAll(".dot");
 
 // PASSWORD ULANG TAHUNMU (178101)
-const correctPIN = "178101"; 
+const correctPIN = "178101";
 let currentInput = "";
 let isUnlocked = false; // Memastikan loop game baru aktif setelah kunci terbuka
 
 // Fungsi Input Angka Numpad
 function pressKey(num) {
     if (currentInput.length >= 6 || isUnlocked) return;
-    
+
     currentInput += num;
     updatePinDots();
 
@@ -133,18 +133,18 @@ function checkPIN() {
 let score = 0;
 let remainingBirds = 3;
 let gameOver = false;
-let gameWon = false; 
-let currentLevel = 1; 
-let levelTransition = false; 
+let gameWon = false;
+let currentLevel = 1;
+let levelTransition = false;
 
-const gravity = 0.22; 
+const gravity = 0.22;
 const slingX = 150;
 const slingY = 350;
 
 let bird = {
     x: slingX,
     y: slingY,
-    radius: 18, 
+    radius: 18,
     vx: 0,
     vy: 0,
     isFlying: false,
@@ -163,22 +163,22 @@ const levelData = {
         { x: 695, y: 300, width: 40, height: 60, type: "pig" }
     ],
     2: [
-        { x: 610, y: 370, width: 35, height: 80, type: "wood" }, 
-        { x: 720, y: 370, width: 35, height: 80, type: "wood" }, 
-        { x: 590, y: 340, width: 180, height: 30, type: "plank" }, 
-        { x: 660, y: 370, width: 45, height: 50, type: "pig" },  
-        { x: 620, y: 280, width: 40, height: 60, type: "pig" },  
-        { x: 700, y: 280, width: 40, height: 60, type: "pig" }   
+        { x: 610, y: 370, width: 35, height: 80, type: "wood" },
+        { x: 720, y: 370, width: 35, height: 80, type: "wood" },
+        { x: 590, y: 340, width: 180, height: 30, type: "plank" },
+        { x: 660, y: 370, width: 45, height: 50, type: "pig" },
+        { x: 620, y: 280, width: 40, height: 60, type: "pig" },
+        { x: 700, y: 280, width: 40, height: 60, type: "pig" }
     ],
     3: [
-        { x: 700, y: 390, width: 40, height: 60, type: "wood" }, 
+        { x: 700, y: 390, width: 40, height: 60, type: "wood" },
         { x: 780, y: 390, width: 40, height: 60, type: "wood" },
-        { x: 680, y: 360, width: 160, height: 30, type: "plank" }, 
+        { x: 680, y: 360, width: 160, height: 30, type: "plank" },
         { x: 720, y: 300, width: 35, height: 60, type: "wood" },
         { x: 720, y: 240, width: 100, height: 25, type: "plank" },
-        { x: 710, y: 395, width: 45, height: 55, type: "pig" }, 
+        { x: 710, y: 395, width: 45, height: 55, type: "pig" },
         { x: 750, y: 295, width: 45, height: 55, type: "pig" },
-        { x: 750, y: 185, width: 45, height: 55, type: "pig" }  
+        { x: 750, y: 185, width: 45, height: 55, type: "pig" }
     ]
 };
 
@@ -191,7 +191,7 @@ function initTargets() {
 function nextLevel() {
     currentLevel++;
     levelTransition = false;
-    remainingBirds = 3; 
+    remainingBirds = 3;
     birdsEl.textContent = remainingBirds;
     smokeParticles = [];
     floatingScores = [];
@@ -202,7 +202,7 @@ function nextLevel() {
 function restartGame() {
     score = 0;
     remainingBirds = 3;
-    currentLevel = 1; 
+    currentLevel = 1;
     gameOver = false;
     gameWon = false;
     levelTransition = false;
@@ -233,10 +233,10 @@ canvas.addEventListener("mousedown", startDrag);
 canvas.addEventListener("mousemove", drag);
 canvas.addEventListener("mouseup", releaseBird);
 
-window.addEventListener("keydown", function(e) {
+window.addEventListener("keydown", function (e) {
     if (!isUnlocked) return; // Nonaktifkan spasi jika layar masih terkunci
     if (e.code === "Space") {
-        e.preventDefault(); 
+        e.preventDefault();
         if (gameOver || gameWon) {
             restartGame();
         } else if (levelTransition) {
@@ -247,7 +247,7 @@ window.addEventListener("keydown", function(e) {
 
 function startDrag(e) {
     if (!isUnlocked || bird.isFlying || gameOver || gameWon || levelTransition) return;
-    
+
     const rect = canvas.getBoundingClientRect();
     // Scale koordinat mouse ke canvas internal (karena canvas di-scale CSS)
     const scaleX = canvas.width / rect.width;
@@ -288,9 +288,9 @@ function releaseBird() {
 
 function checkCollision(b, t) {
     return b.x + b.radius > t.x &&
-           b.x - b.radius < t.x + t.width &&
-           b.y + b.radius > t.y &&
-           b.y - b.radius < t.y + t.height;
+        b.x - b.radius < t.x + t.width &&
+        b.y + b.radius > t.y &&
+        b.y - b.radius < t.y + t.height;
 }
 
 function handleBirdReset() {
@@ -323,7 +323,7 @@ function update() {
         targets.forEach(target => {
             if (target.alive && checkCollision(bird, target)) {
                 target.alive = false;
-                
+
                 let pointsAdded = target.type === "pig" ? 5000 : 500;
                 score += pointsAdded;
                 scoreEl.textContent = score;
@@ -333,7 +333,7 @@ function update() {
                     y: target.y,
                     text: pointsAdded,
                     alpha: 1,
-                    yVelocity: -1.5 
+                    yVelocity: -1.5
                 });
             }
         });
@@ -351,7 +351,7 @@ function update() {
 
     floatingScores.forEach((fs, index) => {
         fs.y += fs.yVelocity;
-        fs.alpha -= 0.02; 
+        fs.alpha -= 0.02;
         if (fs.alpha <= 0) floatingScores.splice(index, 1);
     });
 
@@ -403,7 +403,7 @@ function draw() {
     // Struktur Tanah Hijau
     ctx.fillStyle = "#27ae60";
     ctx.fillRect(0, 445, canvas.width, 55);
-    ctx.fillStyle = "#1e824c"; 
+    ctx.fillStyle = "#1e824c";
     ctx.fillRect(0, 465, canvas.width, 35);
 
     // Indikator Teks Level Aktif
@@ -451,7 +451,7 @@ function draw() {
                 ctx.strokeStyle = "rgba(0,0,0,0.15)";
                 ctx.lineWidth = 2;
                 ctx.strokeRect(target.x, target.y, target.width, target.height);
-            } 
+            }
             else if (target.type === "plank") {
                 let plankGrad = ctx.createLinearGradient(target.x, target.y, target.x, target.y + target.height);
                 plankGrad.addColorStop(0, "#eab308");
@@ -460,7 +460,7 @@ function draw() {
                 ctx.fillRect(target.x, target.y, target.width, target.height);
                 ctx.strokeStyle = "rgba(0,0,0,0.2)";
                 ctx.strokeRect(target.x, target.y, target.width, target.height);
-            } 
+            }
             else if (target.type === "pig") {
                 // Gambar rehan.png sebagai ganti emoji babi
                 let px = target.x;
